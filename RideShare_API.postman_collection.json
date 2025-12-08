@@ -1,0 +1,311 @@
+{
+    "info": {
+        "name": "RideShare API",
+        "description": "Complete RideShare Backend API with JWT Authentication",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Authentication",
+            "item": [
+                {
+                    "name": "Register User",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"username\": \"alice\",\n  \"password\": \"pass123\",\n  \"role\": \"ROLE_USER\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8081/api/auth/register",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "auth",
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Register Driver",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"username\": \"driver2\",\n  \"password\": \"pass123\",\n  \"role\": \"ROLE_DRIVER\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8081/api/auth/register",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "auth",
+                                "register"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"username\": \"alice\",\n  \"password\": \"pass123\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8081/api/auth/login",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "auth",
+                                "login"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "User - Rides",
+            "item": [
+                {
+                    "name": "Create Ride",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer YOUR_USER_TOKEN_HERE"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"pickupLocation\": \"Koramangala\",\n  \"dropLocation\": \"Indiranagar\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8081/api/v1/rides",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "v1",
+                                "rides"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get User's Rides",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer YOUR_USER_TOKEN_HERE"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:8081/api/v1/user/rides",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "v1",
+                                "user",
+                                "rides"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Complete Ride",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer YOUR_TOKEN_HERE"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:8081/api/v1/rides/RIDE_ID_HERE/complete",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "v1",
+                                "rides",
+                                "RIDE_ID_HERE",
+                                "complete"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Driver - Rides",
+            "item": [
+                {
+                    "name": "View Pending Rides",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer YOUR_DRIVER_TOKEN_HERE"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:8081/api/v1/driver/rides/requests",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "v1",
+                                "driver",
+                                "rides",
+                                "requests"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Accept Ride",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer YOUR_DRIVER_TOKEN_HERE"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost:8081/api/v1/driver/rides/RIDE_ID_HERE/accept",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "v1",
+                                "driver",
+                                "rides",
+                                "RIDE_ID_HERE",
+                                "accept"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Test - Validation & Errors",
+            "item": [
+                {
+                    "name": "Test Validation Error",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer YOUR_USER_TOKEN_HERE"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"pickupLocation\": \"\",\n  \"dropLocation\": \"\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost:8081/api/v1/rides",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "v1",
+                                "rides"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Test Unauthorized Access",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "http://localhost:8081/api/v1/user/rides",
+                            "protocol": "http",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "8081",
+                            "path": [
+                                "api",
+                                "v1",
+                                "user",
+                                "rides"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
