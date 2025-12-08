@@ -30,12 +30,12 @@ public class AuthService {
             throw new BadRequestException("Role must be ROLE_USER or ROLE_DRIVER");
         }
 
-        // Check if username already exists
+
         if (userRepository.findByUsername(request.getUsername()).isPresent()) {
             throw new BadRequestException("Username already exists");
         }
 
-        // Create new user
+
         User user = new User();
         user.setUsername(request.getUsername());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
